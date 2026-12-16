@@ -221,3 +221,27 @@ func remoteFileName(source string) string {
 	}
 	return name
 }
+
+// RunFFmpegOutput runs ffmpeg and captures stdout only (for raw frame output).
+func RunFFmpegOutput(args ...string) ([]byte, error) {
+	if err := DefaultFFmpegPolicy().ValidateArgs(args); err != nil {
+		return nil, err
+	}
+	for _, arg := range args {
+		if err := ValidateSafeText(arg, "ffmpeg 参数"); err != nil {
+			return nil, err
+		}
+	}
+	cmd := exec.Command("ffmpeg", args...)
+	var stderr strings.Builder
+	cmd.Stderr = &stderr
+	output, err := cmd.Output()
+	if err != nil {
+		text := strings.TrimSpace(stderr.String())
+		if text == "" {
+			return nil, err
+		}
+		return nil, fmt.Errorf("%w: %s", err, text)
+	}
+	return output, nil
+}

@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	DefaultMode          = "cloud-first"
+	DefaultMode          = "local-first"
 	ModeLocalFirst       = "local-first"
 	ModeCloudFirst       = "cloud-first"
 	EnvCacheName         = "env_cache.json"

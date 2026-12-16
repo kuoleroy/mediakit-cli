@@ -154,13 +154,16 @@ func resolutionFromHeight(height int) string {
 }
 
 func preferredH264Encoder() string {
+	if supportsFFmpegEncoder("libx264") {
+		return "libx264"
+	}
 	if supportsFFmpegEncoder("libopenh264") {
 		return "libopenh264"
 	}
 	if supportsFFmpegEncoder("h264_videotoolbox") {
 		return "h264_videotoolbox"
 	}
-	return "libopenh264"
+	return "libx264"
 }
 
 func supportsFFmpegEncoder(encoder string) bool {
@@ -174,8 +177,11 @@ func supportsFFmpegEncoder(encoder string) bool {
 func h264OutputArgs(videoBitrate string) []string {
 	encoder := preferredH264Encoder()
 	args := []string{"-c:v", encoder, "-b:v", videoBitrate}
-	if encoder == "h264_videotoolbox" {
+	switch encoder {
+	case "h264_videotoolbox":
 		args = append(args, "-pix_fmt", "yuv420p")
+	case "libx264":
+		args = append(args, "-preset", "veryfast", "-pix_fmt", "yuv420p")
 	}
 	return args
 }

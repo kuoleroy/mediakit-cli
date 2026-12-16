@@ -36,7 +36,7 @@ metadata:
 
 | 工具 | 说明 | 支持模式 | 命令 | 参考 |
 | --- | --- | --- | --- | --- |
-| detect-voice-activity | 识别音频或视频中的有效人声片段，定位每段人声的起止时间并返回时间戳列表，可用于为后续语音识别、分析、剪辑或训练筛选更干净的音频输入。 | Cloud | `mediakit-cli audio detect-voice-activity` | [reference/detect-voice-activity.md](reference/detect-voice-activity.md) |
+| detect-voice-activity | 识别音频或视频中的有效人声片段，定位每段人声的起止时间并返回时间戳列表，可用于为后续语音识别、分析、剪辑或训练筛选更干净的音频输入。 | Cloud / Local | `mediakit-cli --cloud audio detect-voice-activity` / `mediakit-cli --local audio detect-voice-activity` | [reference/detect-voice-activity.md](reference/detect-voice-activity.md) |
 | probe-audio-metadata | 探测输入音频 URL，输出标准化媒资元信息，用于获取音频元信息。 | Cloud / Local | `mediakit-cli --cloud audio probe-audio-metadata` / `mediakit-cli --local audio probe-audio-metadata` | [reference/probe-audio-metadata.md](reference/probe-audio-metadata.md) |
 | separate-voice | 从音频或视频中分离人声与其他声音：通用或音乐场景输出人声和背景音两轨，短剧或口播场景可进一步输出人声、音乐和音效三轨，便于剪辑、二次创作、人声优化、语音识别或声音复刻。 | Cloud | `mediakit-cli audio separate-voice` | [reference/separate-voice.md](reference/separate-voice.md) |
-| transcode-audio | 将音频转换为另一种封装与编码配置，并可调整采样率、码率、声道和响度，以及保留、新增或覆盖元信息，用于适配播放终端、网络传输和媒资库响度标准化。 | Cloud | `mediakit-cli audio transcode-audio` | [reference/transcode-audio.md](reference/transcode-audio.md) |
+| transcode-audio | 将音频转换为另一种封装与编码配置，并可调整采样率、码率、声道和响度，以及保留、新增或覆盖元信息，用于适配播放终端、网络传输和媒资库响度标准化。 | Cloud / Local | `mediakit-cli --cloud audio transcode-audio` / `mediakit-cli --local audio transcode-audio` | [reference/transcode-audio.md](reference/transcode-audio.md) |

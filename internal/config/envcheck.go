@@ -91,9 +91,12 @@ func probeAllowedFFmpegDependency(ffmpegAvailable bool, dep string) ToolStatus {
 	}
 	switch dep {
 	case "openh264":
-		openh264Status := probeFFmpegOutput(dep, []string{"-hide_banner", "-encoders"}, "libopenh264")
-		if openh264Status.Available {
-			return openh264Status
+		for _, encoder := range []string{"libx264", "libopenh264"} {
+			status := probeFFmpegOutput(dep, []string{"-hide_banner", "-encoders"}, encoder)
+			if status.Available {
+				status.Version = "detected via " + encoder
+				return status
+			}
 		}
 		videotoolboxStatus := probeFFmpegOutput("h264_videotoolbox", []string{"-hide_banner", "-encoders"}, "h264_videotoolbox")
 		if videotoolboxStatus.Available {

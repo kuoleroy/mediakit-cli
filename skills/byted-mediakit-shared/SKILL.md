@@ -44,9 +44,11 @@ MEDIAKIT_SURFACE=skill MEDIAKIT_RUNTIME=<runtime> mediakit-cli shared query-task
 `<runtime>` 填当前宿主标识（如 `cursor`、`claude-code`、`codex`）；不确定时填
 `unknown`。不要省略 `MEDIAKIT_SURFACE=skill`。
 
-## 鉴权
+## 鉴权与本地运行（WorkBuddy 环境）
 
-- Cloud 调用必须由用户在运行环境提供 `MEDIAKIT_API_KEY`；缺失时停止执行。
+- 本仓库已将绝大多数能力改造为本地执行：默认模式为 `local-first`，无需 `MEDIAKIT_API_KEY` 即可运行。
+- 音视频/图像基础处理由本机 `ffmpeg`/`ffprobe` 完成（依赖已在 PATH 中）；AI 类能力（OCR、画质评估、视频理解/高光/剧情分析、智能裁剪、人脸打码等）自动读取 `~/.workbuddy/models.json` 中已配置的多模态模型（如 `deepseek-flash`），不需要额外 API Key。
+- 仅在显式使用 `--cloud` 或能力本身仅支持 Cloud（如 `asr-subtitles`、`separate-voice`、`erase-video-subtitle`、`remove-image-background`、`face-swap-video`、`matte-portrait-video`、`drama-recap`、暗水印等）时才需要 `MEDIAKIT_API_KEY`。
 - `MEDIAKIT_LOGID` 非空时由 CLI 透传；未设置时不产生对应 Header。
 - `MEDIAKIT_ENDPOINT` 仅用于用户明确指定的 Cloud endpoint 覆盖。
 - 不在命令、Skill、配置文件或输出中写入鉴权值。
@@ -181,7 +183,8 @@ Windows 内联 JSON 禁止：
 
 ## Cloud / Local 模式
 
-未指定模式时，由 CLI 当前配置选择 Cloud-first 或 Local-first。`--local` 与
+未指定模式时，由 CLI 当前配置选择 Cloud-first 或 Local-first；本改造版默认 `local-first`，
+本地工具会直接执行并返回本地文件路径（不产生异步 task_id，也不需要 `query-task`）。`--local` 与
 `--cloud` 只用于单次命令覆盖；CLI 的 `--help` 与 `--schema` 只显示所选模式的
 参数与结果。
 

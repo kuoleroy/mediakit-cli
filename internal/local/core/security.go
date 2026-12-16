@@ -49,6 +49,44 @@ func DefaultFFmpegPolicy() FFmpegPolicy {
 			"-preset":      {},
 			"-crf":         {},
 			"-threads":     {},
+
+			// Local media extensions (image/video/audio processing).
+			"-loop":               {},
+			"-framerate":          {},
+			"-frames:v":           {},
+			"-vframes":            {},
+			"-update":             {},
+			"-compression_level":  {},
+			"-quality":            {},
+			"-define":             {},
+			"-vsync":              {},
+			"-fps_mode":           {},
+			"-g":                  {},
+			"-level":              {},
+			"-tune":               {},
+			"-maxrate":            {},
+			"-bufsize":            {},
+			"-start_number":       {},
+			"-pattern_type":       {},
+			"-stream_loop":        {},
+			"-sws_flags":          {},
+			"-color_range":        {},
+			"-colorspace":         {},
+			"-color_primaries":    {},
+			"-color_trc":          {},
+			"-q:v":                {},
+			"-q:a":                {},
+			"-q":                  {},
+			"-ignore_loop":        {},
+			"-disposition":        {},
+			"-map_metadata":       {},
+			"-minrate":            {},
+			"-keyint_min":         {},
+			"-sc_threshold":       {},
+			"-strict":             {},
+			"-nostdin":            {},
+			"-v":                  {},
+			"-pred":               {},
 		},
 		AllowedFlagPrefixes: []string{
 			"-c",
@@ -68,7 +106,7 @@ func (p FFmpegPolicy) ValidateArgs(args []string) error {
 		if IsRemoteURL(arg) {
 			return fmt.Errorf("禁止将远程 URL 直接传给 ffmpeg")
 		}
-		if !strings.HasPrefix(arg, "-") {
+		if !strings.HasPrefix(arg, "-") || arg == "-" {
 			continue
 		}
 		if _, ok := p.AllowedFlags[arg]; ok {
